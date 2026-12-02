@@ -28,11 +28,6 @@ a{text-decoration:none}
 .vz-win{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0D0D14;cursor:pointer;flex:none;transition:border-color .25s,transform .25s,box-shadow .25s}
 .vz-win>img.vz-prev{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;pointer-events:none}
 .vz-win>img.vz-sphere{position:absolute;left:57.55%;top:22.02%;width:36.72%;height:auto;animation:vzBob 5s ease-in-out infinite;will-change:transform;pointer-events:none}
-/* окно кейса «1С и автоматизация»: превью бывает картинкой, собственной
-   раскладкой (логотипы, скриншот с плашкой) или схематичной меткой */
-.vz-win>.vz-case{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#0D0D14;pointer-events:none}
-.vz-win>.vz-case>img{width:100%;height:100%;object-fit:cover;display:block}
-.vz-win>.vz-case .vz-mark{font-family:'JetBrains Mono',monospace;font-size:26px;letter-spacing:.1em;color:rgba(255,255,255,.26)}
 .vz-win>.vz-lbl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:9px 13px;background:linear-gradient(transparent,rgba(6,6,9,.9) 40%);opacity:0;transition:opacity .25s;pointer-events:none}
 .vz-win.vz-hot{border-color:var(--acc,#B7524A);transform:scale(1.025);box-shadow:0 14px 44px rgba(var(--acc-rgb,183,82,74),.22)}
 .vz-win.vz-hot>.vz-lbl{opacity:1}
@@ -66,7 +61,7 @@ a{text-decoration:none}
 /* Знак офиса в правом нижнем углу: подпись под небом, поэтому вполсилы,
    рядом с пилюлями, а не поверх них: под него в строке оставлен паддинг. */
 .vz-tip .vz-tip-logo{position:absolute;right:13px;bottom:10px;width:35px;height:auto;opacity:.82;filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
-#vzNeeds{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#vzNeeds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .vz-need{display:flex;flex-direction:column;padding:24px 22px 22px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.025);transition:border-color .25s,transform .25s,box-shadow .25s,background .25s}
 .vz-need:hover{border-color:var(--acc,#B7524A);background:rgba(var(--acc-rgb,183,82,74),.06);transform:translateY(-5px);box-shadow:0 22px 54px rgba(0,0,0,.5)}
 .vz-need-t{font-weight:600;font-size:16px;line-height:1.3;color:#F2F2F7}
@@ -85,12 +80,8 @@ a{text-decoration:none}
    и сразу снова к первому - процесс в офисе не останавливается. */
 .vz-fit,.vz-step{padding:22px;border:1px solid rgba(var(--acc-rgb,183,82,74),.55);border-radius:16px;background:rgba(9,10,16,.5);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 #vzHowTrack{position:relative;max-width:1116px;margin:0 auto;padding:18px;border:1px solid rgba(var(--acc-rgb,183,82,74),.14);border-radius:26px}
-/* Комета по контуру рисуется на канвасе тем же приёмом, что метеоры
-   на фоне: след гаснет непрерывно. Отдельные штрихи тут не годятся -
-   они читаются как змейка из частей, а градиент в SVG идёт по коробке фигуры,
-   а не вдоль пути. Канвас шире дорожки на 14px с каждой стороны -
-   иначе обрезало бы ореол ядра на границах. */
-#vzHowComet{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);pointer-events:none}
+/* Отступ канваса оставляет место для ореола кометы за рамкой. */
+#vzHowComet{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);z-index:1;pointer-events:none}
 #vzHow{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 .vz-step-n{font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.08em;color:var(--acc,#B7524A)}
 .vz-step-t{margin:12px 0 8px;font-weight:600;font-size:17px;line-height:1.3;color:#F2F2F7}
@@ -136,62 +127,7 @@ a{text-decoration:none}
    что и текст хиро, — карточки встают одной линией со «Смотреть работы»
    и «×6». Отступ у сетки симметричный, поэтому центр колонки совпадает
    с центром заголовка. */
-.vz-works-head{text-align:center}
-#vzGrid,#vzGrid2{padding:0 56px}
-/* Переключатель блоков «Работ»: два названия, активное белое с линией акцента.
-   Сетки лежат в горизонтальном слайдере — между ними можно перетащиться
-   мышью или пальцем, клик по названию довозит анимированно. */
-.vz-wtab{position:relative;background:none;border:none;padding:0 2px 11px;cursor:pointer;font-family:'Unbounded',sans-serif;font-weight:400;font-size:17px;letter-spacing:.01em;color:#6E7387;transition:color .25s}
-.vz-wtab:hover{color:#B9BDCC}
-.vz-wtab[aria-selected=true]{color:#F2F2F7}
-.vz-wtab::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc,#B7524A),rgba(var(--acc-rgb,183,82,74),.25));opacity:0;transition:opacity .25s}
-.vz-wtab[aria-selected=true]::after{opacity:1}
-/* touch-action:pan-y — вертикальный скролл страницы остаётся за браузером,
-   горизонтальное движение забирает слайдер */
-/* Высоту слайдер берёт по активной вкладке (её ставит скрипт). Без этого
-   контейнер тянулся по самой высокой из двух сеток, и под короткой зияла
-   дыра в пол-экрана — особенно заметно на телефоне, где карточки идут
-   в один-два столбца и разница вкладок набегает сотнями пикселей. */
-#vzSlider{overflow:hidden;touch-action:pan-y;cursor:grab;margin:-8px 0 -34px;transition:height .55s cubic-bezier(.22,.8,.28,1)}
-#vzSlider.vz-sliding{cursor:grabbing}
-#vzTrack{display:flex;align-items:flex-start;transition:transform .55s cubic-bezier(.22,.8,.28,1);will-change:transform}
-#vzTrack.vz-drag{transition:none}
-.vz-pane{flex:0 0 100%;min-width:0;padding:8px 0 34px}
-/* Модалка проекта второго блока: сайта нет, поэтому вместо окна-браузера —
-   текстовая карточка: задача, как сделано, место под скриншоты. */
-#vzDetail{display:none;position:fixed;inset:0;z-index:100;background:rgba(4,4,7,.82);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:34px}
-#vzDetailBox{position:relative;width:min(720px,94vw);max-height:88vh;overflow:auto;background:#0D0D14;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:36px 40px 40px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
-#vzDetailClose{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#F2F2F7;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
-#vzDetailClose:hover{background:var(--acc,#B7524A);color:var(--acc-ink,#fff)}
-#vzDetailTitle{margin:0 0 10px;font-family:'Unbounded',sans-serif;font-weight:500;font-size:22px;line-height:1.25;padding-right:36px;color:#F2F2F7}
-#vzDetailTags{margin:0 0 20px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.03em;color:#8E93A8}
-#vzDetailTask{margin:0 0 18px;font-size:14.5px;line-height:1.65;color:#CDD2E0}
-#vzDetailList{margin:0 0 26px;padding:0;list-style:none;display:grid;gap:9px}
-#vzDetailList li{position:relative;padding-left:18px;font-size:13.5px;line-height:1.6;color:#B9BDCC}
-#vzDetailList li::before{content:'';position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:2px;background:var(--det-acc,var(--acc,#B7524A))}
-#vzDetailShots{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.vz-shot{aspect-ratio:16/9;border:1px dashed rgba(255,255,255,.16);border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:#6E7387;background:rgba(255,255,255,.02)}
-/* Кадр вписывается целиком (contain): у скриншотов пропорции разные, а
-   кадрирование по краю режет как раз то, ради чего снимок и взят. Клик
-   открывает снимок в полный размер — в плитке текст интерфейса не прочесть. */
-.vz-pic{display:block;width:100%;margin:0;padding:0;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow:hidden;background:#08080D;cursor:zoom-in;transition:border-color .2s}
-/* Подсветку спрашиваем у устройства: на тач-экране :hover залипает после
-   нажатия, и кадр остаётся обведённым акцентом, будто что-то сломалось. */
-@media (hover:hover){.vz-pic:hover{border-color:var(--det-acc,var(--acc,#B7524A))}}
-.vz-pic img{display:block;width:100%;height:100%;object-fit:contain}
-/* Широкий кадр (панель статистики) занимает обе колонки и живёт своей высотой */
-.vz-pic.vz-pic-wide{grid-column:1/-1;aspect-ratio:auto}
-.vz-pic.vz-pic-wide img{height:auto}
-/* CTA карточки — та же таблетка, что кнопка «Отправить заявку» под формой:
-   в модалке это такое же действие, и выглядеть оно должно так же. Цвет берём
-   общий акцент, а не акцент проекта: на светлых акцентах белый текст тонет. */
-#vzDetailCta{display:inline-block;margin-top:26px;padding:15px 34px;border-radius:999px;background:var(--acc,#B7524A);color:var(--acc-ink,#fff);font-weight:600;font-size:15px;box-shadow:0 10px 34px rgba(var(--acc-rgb,183,82,74),.28);transition:transform .2s,box-shadow .2s}
-#vzDetailCta:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(var(--acc-rgb,183,82,74),.4)}
-#vzZoom{display:none;position:fixed;inset:0;z-index:110;background:rgba(4,4,7,.93);align-items:center;justify-content:center;padding:34px;cursor:zoom-out}
-#vzZoom img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.7)}
-/* Крестик и подсказки нужны только на телефоне: там нет ни клавиатуры с Escape,
-   ни свободного поля вокруг снимка, по которому можно кликнуть. */
-#vzZoomClose,.vz-zhint{display:none}
+#vzGrid{padding:0 56px}
 
 /* ---------- форма обратной связи ---------- */
 /* Живёт внутри CTA-блока, под кнопками контактов: человеку, который не хочет
@@ -297,8 +233,7 @@ a{text-decoration:none}
 /* хиро схлопывается в одну колонку, «Работы» теряют свои 56px — барабану
    тоже нечего сдвигать, он снова во всю ширину секции */
 #vzMarquee{height:54vh !important;min-height:380px !important;right:0 !important}
-#vzGrid,#vzGrid2{grid-template-columns:repeat(2,1fr) !important;padding:0 !important}
-#vzNeeds{grid-template-columns:repeat(2,1fr) !important}
+#vzGrid{grid-template-columns:repeat(2,1fr) !important;padding:0 !important}
 #vzFit{grid-template-columns:repeat(2,1fr) !important}
 #vzAboutGrid{grid-template-columns:1fr !important;gap:36px !important}
 /* Ниже 1120px навигация отъедает у логотипа ширину, и девиз ломается в три
@@ -337,7 +272,7 @@ a{text-decoration:none}
 .vz-col{gap:12px !important}
 #works{padding:52px 25px 8px !important}
 #vzWorksTitle{font-size:28px !important}
-#vzGrid,#vzGrid2{grid-template-columns:1fr !important;gap:16px !important;padding:0 !important}
+#vzGrid{grid-template-columns:1fr !important;gap:16px !important;padding:0 !important}
 #needs{padding:18px 25px 0 !important}
 #vzNeedsTitle{font-size:28px !important;margin-bottom:24px !important}
 #vzNeeds{grid-template-columns:1fr !important;gap:14px !important}
@@ -348,8 +283,6 @@ a{text-decoration:none}
 #vzHowTitle{font-size:28px !important;margin-bottom:26px !important}
 #vzHow{grid-template-columns:1fr !important;gap:22px !important}
 #vzHowTrack{padding:14px !important}
-#vzWorksTabs{gap:22px !important}
-.vz-wtab{font-size:14.5px !important}
 #about{padding:56px 25px !important}
 #vzAboutTitle{font-size:25px !important}
 #vzFacts{flex-direction:column !important;gap:16px !important}
@@ -362,70 +295,6 @@ a{text-decoration:none}
 #vzModalBox{width:100% !important;height:100vh !important;height:100dvh !important;border-radius:0 !important;border:none !important}
 #vzModalTitle{display:none !important}
 #vzModalExt{display:none !important}
-/* ---------- карточка кейса «1С и автоматизация» на телефоне ---------- */
-/* Высоту коробка берёт от подложки (она fixed inset:0), а не в vh/dvh.
-   С dvh она получалась выше экрана, а подложка центрирует по вертикали,
-   и карточке срезало заголовок с крестиком сверху и кнопку «обсудить» снизу.
-   flex:1 при align-items:stretch даёт ровно высоту экрана, прокрутка своя. */
-#vzDetail{padding:0 !important;align-items:stretch !important}
-#vzDetailBox{width:100% !important;height:auto !important;max-height:none !important;flex:1;min-height:0;border-radius:0 !important;border:none !important;padding:0 20px 30px !important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-/* Крестик лежит внутри прокручиваемой коробки и на длинном кейсе уезжал вверх,
-   а закрыть карточку на телефоне больше нечем: подложки вокруг неё нет,
-   Escape нажать негде. Держим его липкой полосой в цвет карточки - текст
-   уходит под неё, как под шапку, и ни одно слово не прячется за кнопкой. */
-/* Нижние 14px полосы - растворение: под ним текст уходит без ступеньки.
-   Отступ снизу ровно на его высоту, иначе растворение легло бы на заголовок. */
-#vzDetailBar{display:block;position:sticky;top:0;z-index:3;height:56px;margin:0 -20px 14px;background:#0D0D14}
-#vzDetailBar::after{content:'';position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(#0D0D14,rgba(13,13,20,0));pointer-events:none}
-#vzDetailClose{top:11px !important;right:12px !important;width:44px !important;height:44px !important;border-radius:13px !important;font-size:16px !important}
-#vzDetailTitle{font-size:20px !important;line-height:1.3 !important;padding-right:0 !important}
-#vzDetailTags{margin-bottom:16px !important;line-height:1.7 !important}
-#vzDetailTask{font-size:15px !important;line-height:1.62 !important;margin-bottom:16px !important}
-#vzDetailList{gap:12px !important;margin-bottom:22px !important}
-#vzDetailList li{font-size:14.5px !important;line-height:1.55 !important;padding-left:16px !important}
-#vzDetailList li::before{top:7px;width:6px;height:6px}
-/* на узком экране кадры идут в столбик: в две колонки от них остаются марки.
-   Пропорции 16/9 тоже снимаем: снимок занимает всю ширину по своей высоте,
-   без полей по бокам, которые в столбике съедали половину кадра. */
-#vzDetailShots{grid-template-columns:1fr !important;gap:12px !important}
-.vz-pic{aspect-ratio:auto !important;position:relative}
-.vz-pic img{height:auto !important}
-.vz-pic.vz-pic-wide{grid-column:auto !important}
-/* Лупа в углу кадра: в столбике снимок выглядит картинкой, а не кнопкой,
-   и без метки не видно, что по нему можно открыть исходный размер. */
-.vz-pic::after{content:'';position:absolute;right:9px;bottom:9px;width:34px;height:34px;border-radius:50%;background:rgba(6,6,9,.86) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2F2F7' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.4 15.4l4.6 4.6'/%3E%3C/svg%3E") center/20px no-repeat;border:1px solid rgba(255,255,255,.22);box-shadow:0 2px 10px rgba(0,0,0,.45)}
-/* Кнопка внизу тянется во всю ширину: на телефоне в неё целятся пальцем. */
-#vzDetailCta{display:block !important;margin-top:22px !important;padding:15px 18px}
-}
-/* Телефон в ландшафте: ширина уже за 720px, а высоты под карточку нет -
-   в настольной геометрии от неё остаётся полоса в треть экрана. Отдаём почти
-   весь экран и прибиваем крестик, чтобы прокрутка его не уносила. */
-@media (max-width:1000px) and (max-height:520px){
-#vzDetail{padding:10px !important;align-items:stretch !important}
-#vzDetailBox{max-height:none !important;padding:0 26px 26px !important;overscroll-behavior:contain}
-#vzDetailBar{display:block;position:sticky;top:0;z-index:3;height:48px;margin:0 -26px 12px;background:#0D0D14}
-#vzDetailBar::after{content:'';position:absolute;left:0;right:0;top:100%;height:12px;background:linear-gradient(#0D0D14,rgba(13,13,20,0));pointer-events:none}
-#vzDetailClose{top:9px !important;right:12px !important;width:40px !important;height:40px !important;border-radius:12px !important}
-#vzDetailTitle{font-size:19px !important;padding-right:0 !important}
-#vzDetailCta{display:block !important;margin-top:20px !important;padding:13px 18px}
-}
-/* ---------- снимок целиком, телефон ---------- */
-/* Вписанный в 320px кадр Excel не читается вообще, поэтому на телефоне просмотр
-   двухрежимный: сначала снимок целиком, нажатие открывает исходный размер
-   и снимок двигают пальцем. Условие то же, что у zoomPhone() в скрипте:
-   портрет до 720px и телефон в ландшафте. */
-@media (max-width:720px),(max-width:1000px) and (max-height:520px){
-#vzZoom{padding:14px !important;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#vzZoom img{border-radius:6px !important;box-shadow:none !important}
-#vzZoom.vz-zoom-full{padding:0 !important;align-items:flex-start !important;justify-content:flex-start !important}
-#vzZoom.vz-zoom-full img{max-width:none !important;max-height:none !important;width:auto;height:auto;border-radius:0 !important}
-#vzZoomClose{display:flex;align-items:center;justify-content:center;position:fixed;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:13px;background:rgba(13,13,20,.88);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);color:#F2F2F7;font-size:16px;cursor:pointer}
-.vz-zhint{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:calc(100% - 28px);padding:9px 15px;border-radius:999px;background:rgba(13,13,20,.86);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);font-family:'JetBrains Mono',monospace;font-size:10.5px;line-height:1.5;letter-spacing:.03em;color:#B9BDCC;text-align:center;pointer-events:none;animation:vzHintFade 5s ease forwards}
-/* Подсказка меняется вместе с режимом: во весь размер попасть просто,
-   а вот про обратный ход без строки никто не догадается. */
-#vzZoomHint{display:block}
-#vzZoom.vz-zoom-full #vzZoomHint{display:none}
-#vzZoom.vz-zoom-full #vzZoomBack{display:block}
 }
 </style>
 </helmet>
@@ -472,7 +341,7 @@ a{text-decoration:none}
 
   <section id="vzHero" style="position:relative;z-index:10;max-width:1440px;margin:0 auto;padding:48px 67px 40px;display:grid;grid-template-columns:0.92fr 1.08fr;gap:40px;align-items:center;min-height:78vh">
     <div id="vzHeroText" style="align-self:start;animation:vzFade .8s ease-out both;padding-left:56px">
-      <h1 id="vzH1" data-l10n="h1" style="margin:0 0 14px;font-family:'Unbounded',sans-serif;font-weight:400;font-size:40px;line-height:1.26;letter-spacing:-.01em;text-wrap:balance">Сайт, веб-сервис или автоматизация <span style="color:var(--acc,#B7524A)">под вашу задачу</span></h1>
+      <h1 id="vzH1" data-l10n="h1" style="margin:0 0 14px;font-family:'Unbounded',sans-serif;font-weight:400;font-size:40px;line-height:1.26;letter-spacing:-.01em;text-wrap:balance">Сайты и веб-сервисы <span style="color:var(--acc,#B7524A)">под вашу задачу</span></h1>
       <p id="vzSub" data-l10n="sub" style="margin:0 0 32px;font-size:16.5px;line-height:1.65;color:#B9BDCC;max-width:505px;text-wrap:pretty">Разбираюсь в задаче, проектирую решение и довожу его до запуска — дизайн, разработка, backend, интеграции и всё необходимое для работы продукта.</p>
       <div id="vzHeroBtns" style="display:flex;gap:12px;flex-wrap:wrap">
         <a href="#works" data-l10n="btnWorks" style="background:var(--acc,#B7524A);color:var(--acc-ink,#fff);font-weight:600;font-size:14.5px;padding:15px 30px;border-radius:999px;box-shadow:0 10px 34px rgba(var(--acc-rgb,183,82,74),.25);transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-2px);box-shadow:0 16px 44px rgba(var(--acc-rgb,183,82,74),.38)">Смотреть работы</a>
@@ -489,11 +358,6 @@ a{text-decoration:none}
     </div>
 
     <div id="vzMarquee" style="align-self:start;position:relative;right:56px;height:76vh;min-height:540px;overflow:hidden;border-radius:20px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)">
-      <!-- Карточки обеих колонок собираются из тех же данных, что и блок
-           «Работы»: левая — веб-сайты (SITES), правая — кейсы 1С и
-           автоматизации (OTHERS). Руками их не дублируем: барабан считает
-           уникальным набором первую половину детей колонки, и при ручной
-           разметке список пришлось бы держать в двух местах и вдвойне. -->
       <div id="vzMarqueeGrid" style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 4px">
         <div class="vz-col" style="display:flex;flex-direction:column;gap:18px;will-change:transform"></div>
         <div class="vz-col" style="display:flex;flex-direction:column;gap:18px;will-change:transform"></div>
@@ -520,11 +384,6 @@ a{text-decoration:none}
         <div class="vz-need-p" data-l10n="need2p">от 100 000 ₽</div>
       </a>
       <a class="vz-need" href="#contact">
-        <div class="vz-need-t" data-l10n="need3t">Нужно автоматизировать рутину</div>
-        <div class="vz-need-s" data-l10n="need3s">1С, Excel, CRM, Telegram, парсинг, n8n, интеграции.</div>
-        <div class="vz-need-p" data-l10n="need3p">от 80 000 ₽</div>
-      </a>
-      <a class="vz-need" href="#contact">
         <div class="vz-need-t" data-l10n="need4t">Нужен нестандартный сервис</div>
         <div class="vz-need-s" data-l10n="need4s">Личный кабинет, калькулятор, внутренний инструмент, MVP, SaaS.</div>
         <div class="vz-need-p" data-l10n="need4p">от 200 000 ₽</div>
@@ -534,21 +393,8 @@ a{text-decoration:none}
   </section>
 
   <section id="works" style="position:relative;z-index:10;max-width:1440px;margin:0 auto;padding:72px 67px 30px;scroll-margin-top:20px">
-    <div class="vz-works-head" style="display:flex;justify-content:center;align-items:baseline;gap:18px;margin-bottom:18px;flex-wrap:wrap">
-      <h2 id="vzWorksTitle" data-l10n="worksTitle" style="margin:0;font-family:'Unbounded',sans-serif;font-weight:500;font-size:38px">Работы</h2>
-    </div>
-    <div id="vzWorksTabs" role="tablist" style="display:flex;justify-content:center;gap:34px;margin:0 0 18px">
-      <button class="vz-wtab" type="button" role="tab" data-tab="0" aria-selected="true" data-l10n="worksTab1">Веб-сайты</button>
-      <button class="vz-wtab" type="button" role="tab" data-tab="1" aria-selected="false" data-l10n="worksTab2">1С и автоматизация</button>
-    </div>
-    <p class="vz-works-head vz-wnote" data-l10n="worksNote" style="margin:0 auto 54px;font-size:13.5px;color:#8E93A8;max-width:640px">От финтеха и недвижимости до гастрономии и фэшна — каждый сайт открывается живьём прямо внутри витрины.</p>
-    <p class="vz-works-head vz-wnote" data-l10n="worksNote2" style="display:none;margin:0 auto 54px;font-size:13.5px;color:#8E93A8;max-width:640px">1С-расширения, рекламные кампании в Директе и ВК, парсеры и автоматизация процессов. Заказы 2025–2026 годов, у каждой карточки есть подробности — кликните.</p>
-    <div id="vzSlider">
-      <div id="vzTrack">
-        <div class="vz-pane"><div id="vzGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px"></div></div>
-        <div class="vz-pane"><div id="vzGrid2" style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px"></div></div>
-      </div>
-    </div>
+    <h2 id="vzWorksTitle" data-l10n="worksTitle" style="margin:0 0 34px;text-align:center;font-family:'Unbounded',sans-serif;font-weight:500;font-size:38px">Работы</h2>
+    <div id="vzGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px"></div>
   </section>
 
   <!-- «Кому я полезен»: после работ человек уже видел, что я делаю, и ищет
@@ -560,11 +406,11 @@ a{text-decoration:none}
     <div id="vzFit">
       <div class="vz-fit">
         <div class="vz-fit-t" data-l10n="fit1t">Собственникам</div>
-        <div class="vz-fit-s" data-l10n="fit1s">Если нужен новый digital-продукт или автоматизация.</div>
+        <div class="vz-fit-s" data-l10n="fit1s">Если нужен сайт или веб-сервис для бизнеса.</div>
       </div>
       <div class="vz-fit">
         <div class="vz-fit-t" data-l10n="fit2t">Отделам продаж</div>
-        <div class="vz-fit-s" data-l10n="fit2s">Если заявки и данные приходится переносить руками.</div>
+        <div class="vz-fit-s" data-l10n="fit2s">Если нужен сайт для сбора заявок.</div>
       </div>
       <div class="vz-fit">
         <div class="vz-fit-t" data-l10n="fit3t">Маркетинговым агентствам</div>
@@ -605,11 +451,11 @@ a{text-decoration:none}
           <div style="display:flex;gap:14px;font-size:14.5px;line-height:1.6;color:#CDD2E0"><span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--acc,#B7524A);flex:none;padding-top:2px">2008</span><span data-l10n="tl2008">первый язык C++, начинал с алгоритмов и работы с памятью</span></div>
           <div style="display:flex;gap:14px;font-size:14.5px;line-height:1.6;color:#CDD2E0"><span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--acc,#B7524A);flex:none;padding-top:2px">2019</span><span data-l10n="tl2019">курс по Java/Kotlin</span></div>
           <div style="display:flex;gap:14px;font-size:14.5px;line-height:1.6;color:#CDD2E0"><span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--acc,#B7524A);flex:none;padding-top:2px">2022</span><span data-l10n="tl2022">курс по QA</span></div>
-          <div style="display:flex;gap:14px;font-size:14.5px;line-height:1.6;color:#CDD2E0"><span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--acc,#B7524A);flex:none;padding-top:2px">2023</span><span data-l10n="tl2023">Python: на нём сейчас все парсеры, боты и автоматизация</span></div>
+          <div style="display:flex;gap:14px;font-size:14.5px;line-height:1.6;color:#CDD2E0"><span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--acc,#B7524A);flex:none;padding-top:2px">2023</span><span data-l10n="tl2023">Начал работать с Python</span></div>
           <div style="display:flex;gap:14px;font-size:14.5px;line-height:1.6;color:#CDD2E0"><span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--acc,#B7524A);flex:none;padding-top:2px">2024</span><span data-l10n="tl2024a">курс по фронтенду + 1,5 года в финтех-компании: Vue/Nuxt, React/Next, TypeScript, Dart (Flutter)</span></div>
           <div style="display:flex;gap:14px;font-size:14.5px;line-height:1.6;color:#CDD2E0"><span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--acc,#B7524A);flex:none;padding-top:2px">2024</span><span data-l10n="tl2024b">первое знакомство с AI-инженерией: Cursor, ChatGPT, prompt-инжиниринг</span></div>
           <div style="display:flex;gap:14px;font-size:14.5px;line-height:1.6;color:#CDD2E0"><span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--acc,#B7524A);flex:none;padding-top:2px">2025</span><span data-l10n="tl2025">углубление в AI-технологии, знакомство с Claude Code, создание своего AI-офиса для полного цикла разработки, первые реальные заказы с бюджетом от 200 тыс. рублей</span></div>
-          <div style="display:flex;gap:14px;font-size:14.5px;line-height:1.6;color:#CDD2E0"><span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--acc,#B7524A);flex:none;padding-top:2px">2026</span><span data-l10n="tl2026">15+ реальных проектов за полгода: от сайтов крупных фирм до 1С-расширений, от частных предпринимателей до крупных госзаказов. С частью работ можно ознакомиться на витрине выше</span></div>
+          <div style="display:flex;gap:14px;font-size:14.5px;line-height:1.6;color:#CDD2E0"><span style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--acc,#B7524A);flex:none;padding-top:2px">2026</span><span data-l10n="tl2026">15+ реальных проектов за полгода: от частных предпринимателей до крупных госзаказов. С частью работ можно ознакомиться на витрине выше</span></div>
         </div>
         <p data-l10n="aboutP4" style="margin:0 0 28px;font-size:15.5px;line-height:1.7;color:#CDD2E0;text-wrap:pretty">Берусь за задачи любой сложности, закрываю полный цикл: frontend + backend + deploy. Отдельно люблю нетривиальные кейсы, где готового решения нет.</p>
         <div id="vzFacts" style="display:flex;gap:26px">
@@ -708,28 +554,6 @@ a{text-decoration:none}
     </div>
   </div>
 
-  <div id="vzDetail">
-    <div id="vzDetailBox">
-      <!-- Полоса пустая и высоты не имеет: на настольной ширине кнопка внутри
-           неё так и остаётся абсолютной по карточке. На телефоне полоса липнет
-           к верху и получает высоту с фоном - см. медиазапрос. -->
-      <div id="vzDetailBar"><button id="vzDetailClose" aria-label="Закрыть">✕</button></div>
-      <h3 id="vzDetailTitle"></h3>
-      <p id="vzDetailTags"></p>
-      <p id="vzDetailTask"></p>
-      <ul id="vzDetailList"></ul>
-      <div id="vzDetailShots"></div>
-      <a id="vzDetailCta" href="#contact" data-l10n="detailCta">Обсудить похожую задачу →</a>
-    </div>
-  </div>
-
-  <div id="vzZoom">
-    <button id="vzZoomClose" aria-label="Закрыть">✕</button>
-    <img alt="">
-    <span id="vzZoomHint" class="vz-zhint" data-l10n="zoomHint">нажмите на снимок, чтобы рассмотреть</span>
-    <span id="vzZoomBack" class="vz-zhint" data-l10n="zoomBack">нажмите ещё раз, чтобы увидеть целиком</span>
-  </div>
-
   <div id="vzTip" class="vz-tip" role="tooltip" aria-hidden="true">
     <div class="vz-tip-t"></div>
     <div class="vz-tip-s"></div>
@@ -745,7 +569,7 @@ class Component extends DCLogic {
 
     // ---------- данные проектов ----------
     const SITES = [
-      { src: 'sites/rentsale-altay/index.html', title: 'Недвижимость Горного Алтая', url: 'rentsale-altay.ru', tags: 'Next.js 14 · Tailwind · лидоген', desc: 'Лендинг-агрегатор трёх курортных проектов: сравнение, калькулятор доходности.', accent: '#C2A36B' },
+      { src: 'sites/rentsale-altay/index.html', title: 'Недвижимость Горного Алтая', url: 'rentsale-altay.ru', tags: 'Next.js 14 · Tailwind', desc: 'Лендинг-агрегатор трёх курортных проектов: сравнение, калькулятор доходности.', accent: '#C2A36B' },
       { src: 'https://web-landscape-2-d.vercel.app/', key: 'flexpath', live: true, title: 'Radius Step', url: 'radius-step.ru', tags: 'Next.js · Konva · FastAPI · DXF', desc: 'Лендинг конструктора садовых дорожек с онлайн-редактором, тёмная тема.', accent: '#D9BF9E' },
       { src: 'sites/bastard-world/index.html', title: 'Бастард', url: 'bastard.world', tags: 'Next.js 16 · Prisma · Т-Банк · 18+', desc: 'Магазин цифрового издательства: покупка книг, чтение фрагмента, письмо с файлом и водяным знаком. Копия главной страницы.', accent: '#7C3AED' },
       { src: 'sites/concepts/gastro.dc.html', title: 'Ресторан «Сад»', url: 'sad-garden.ru', tags: 'Гастро · сезонное меню', desc: 'Тёплый editorial-лендинг ресторана сезонной кухни с меню-строками.', accent: '#3E5233' },
@@ -760,12 +584,9 @@ class Component extends DCLogic {
 
     // ---------- марквиз ----------
     const SITE_KEYS = ['tokeon', 'rentsale-altay', 'flexpath', 'univer-zakupok', 'tersk', 'termy', 'bastard-world', 'gastro', 'atelier'];
-    // Подсказка на наведении: что за проект, из чего состояла работа и сколько
-    // заняла. Ключи те же, что у превью и событий аналитики. Третья строка —
-    // не всегда срок: у рекламных кабинетов работа идёт циклами, и там формат
-    // ведения честнее числа дней.
+    // Подсказка на наведении: проект, состав работы и срок или формат участия.
     const HINTS = {
-      'rentsale-altay':   ['Лендинг-агрегатор для застройщика', 'Дизайн + разработка + Яндекс.Директ', '14 дней'],
+      'rentsale-altay':   ['Лендинг-агрегатор для застройщика', 'Дизайн + разработка', '14 дней'],
       'flexpath':         ['Лендинг с онлайн-конструктором', 'Дизайн + фронтенд + backend', '21 день'],
       'bastard-world':    ['Интернет-магазин цифровых книг', 'Разработка + приём оплаты + выдача файлов', '10 дней'],
       'gastro':           ['Концепт сайта ресторана', 'Дизайн + вёрстка', '1 день', 'образец на продажу'],
@@ -774,15 +595,6 @@ class Component extends DCLogic {
       'tokeon':           ['Финтех-платформа ЦФА', 'Фронтенд в команде продукта', 'работа в штате'],
       'univer-zakupok':   ['Сайт учебного центра, 13 страниц', 'Дизайн + WordPress + SEO', '18 дней'],
       'tersk':            ['Корпоративный сайт с админкой', 'Дизайн + Nuxt + Directus + RU/EN', '24 дня'],
-      '1c-autoservice':   ['Учёт сети автосервисов в 1С', 'Расширение + перенос базы + интеграции', '30 дней'],
-      '1c-sv-webhook':    ['Переписка с клиентами внутри 1С', 'Расширение + HTTP-сервисы + n8n', '10 дней'],
-      '1c-kpi-kanban':    ['Экран показателей и канбан', 'HTTP-сервисы 1С + веб-интерфейс', '1 день'],
-      'vk-beauty':        ['Реклама бьюти-студии', 'VK Реклама: запуск, ведение, отчёты', 'ведение циклами'],
-      'direct-altay':     ['Яндекс.Директ под ключ', 'Кампании + ОРД + ежемесячный отчёт', 'ведение помесячно'],
-      'direct-dresses':   ['Аналитика и Директ для магазина', 'Аудит + Метрика + месяц ведения', 'аудит на 15 страниц'],
-      'parser-bets':      ['Сбор открытых данных с сайтов', 'Python-парсер + выгрузка в Excel', '5 дней'],
-      'n8n-orchestrator': ['ИИ-агент бронирования', 'n8n + PostgreSQL + Telegram', '1 день'],
-      'scanner-odds':     ['Сканер матчей с сигналами', 'Python + aiogram + 603 автотеста', '20 дней'],
     };
     // Ключ проекта — им подписаны превью и события аналитики. Обычно выводится
     // из пути к копии, но у проектов, которые открываются с боевого адреса,
@@ -823,31 +635,6 @@ class Component extends DCLogic {
       label.className = 'vz-lbl';
       label.innerHTML = '<span style="font-size:12px;font-weight:600;color:#fff">' + title + '</span><span style="margin-left:auto;font-family:JetBrains Mono,monospace;font-size:10px;color:#B9BDCC">' + right + '</span>';
       return label;
-    };
-    // Окно кейса «1С и автоматизация»: сайта за ним нет, поэтому превью берём
-    // из данных карточки, а клик ведёт туда же, куда в блоке «Работы» —
-    // в демо, во внешнюю вкладку или в модалку с подробностями.
-    const decorateCase = (win, s) => {
-      const media = document.createElement('div');
-      media.className = 'vz-case';
-      media.innerHTML = s.img
-        ? '<img src="' + s.img + '" alt="' + s.title + '" loading="lazy" draggable="false">'
-        : (s.preview || '<span class="vz-mark">' + s.mark + '</span>');
-      win.appendChild(media);
-      win.appendChild(winLabel(s.title, s.tags.split(' · ')[0]));
-      attachHint(win, s.key);
-      win.addEventListener('click', () => {
-        if (this._drum && this._drum.suppress) return;
-        if (s.demo) {
-          track('project_open', s.key, 'drum');
-          openModal(s.demo, s.title, s.demoUrl || 'демо', !!s.live, s.key);
-        } else if (s.link) {
-          track('external_open', s.key, 'drum');
-          window.open(s.link, '_blank', 'noopener');
-        } else {
-          openDetail(s, 'drum');
-        }
-      });
     };
     // Плашка встаёт под карточкой и стоит на месте: за курсором она мешала
     // разглядывать само превью. Барабан под курсором останавливается
@@ -909,12 +696,6 @@ class Component extends DCLogic {
     const decorate = (win) => {
       if (win.dataset.vzReady) return;
       win.dataset.vzReady = '1';
-      const caseKey = win.getAttribute('data-case');
-      if (caseKey) {
-        const s = OTHERS.find((o) => o.key === caseKey);
-        if (s) decorateCase(win, s);
-        return;
-      }
       const src = win.getAttribute('data-open-site');
       const title = win.getAttribute('data-site-title');
       const url = win.getAttribute('data-site-url');
@@ -970,311 +751,22 @@ class Component extends DCLogic {
       grid.appendChild(card);
     });
 
-    // ---------- второй блок: 1С и автоматизация ----------
-    // Реальные кейсы из D:\cody\Freelance, раскладка 3×3: ряд 1С, ряд рекламных
-    // кампаний, ряд парсеры/автоматизация. Превью: img — картинка на всю плашку,
-    // preview — свой HTML, иначе схематичная плашка с меткой mark.
-    const OTHERS = [
-      { mark: '1С', key: '1c-autoservice', img: 'previews/1c-autoservice.jpg', title: 'Автоматизация сети автосервисов', tags: '1С:УНФ · расширение · Bitrix24 · TG-бот', desc: 'Три подразделения на одной базе 1С:УНФ: заказ-наряды, склад, зарплата механиков, отчёты. Переезд с «Автодилера»: 2612 заказ-нарядов перенесены и сверены до копейки.', accent: '#E8B33D',
-        task: 'Сеть автосервисов из трёх подразделений переезжала со старой учётной программы «Автодилер» на 1С:УНФ. Условие — сохранить всю историю работ.',
-        points: ['Вся логика в расширении .cfe: типовая конфигурация не меняется, обновления 1С ставятся штатно', 'Заказ-наряды с воронкой этапов, своей для каждого подразделения', 'Склад, расчёт зарплаты механиков, 7 управленческих отчётов, печатные формы', 'Обмен с Bitrix24 и телеграм-бот приёмщика', 'Перенос данных: 2612 заказ-нарядов, 1270 контрагентов, 1812 позиций каталога, сверка сумм до копейки', 'Развёртывание на сервере клиента, обучение сотрудников через веб-портал'],
-        shots: [
-          { src: 'shots/1c-autoservice-1.jpg', alt: 'Заказ-наряд в 1С:УНФ: строки работ с нормой времени, ценой и суммой' },
-          { src: 'shots/1c-autoservice-2.jpg', alt: 'Воронка этапов заказ-наряда: от «Принят» до «Завершён»' },
-        ] },
-      { mark: '1С', key: '1c-sv-webhook', preview:
-          '<div style="position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;gap:3%;padding:5% 6%">' +
-          '<img src="previews/1c-unf-logo.jpg" alt="1С:УНФ" style="max-height:74%;max-width:38%;object-fit:contain">' +
-          '<span style="font-family:JetBrains Mono,monospace;font-size:clamp(18px,2.2vw,28px);font-weight:700;color:#C9302C;flex:none">&#8644;</span>' +
-          '<img src="previews/1c-messengers.jpg" alt="Telegram, WhatsApp, MAX" style="max-width:42%;object-fit:contain">' +
-          '</div>',
-        title: 'Переписка с клиентами из мессенджеров внутри 1С', tags: '1С:УНФ · HTTP-сервисы · n8n', desc: 'Расширение 1С:УНФ: сообщения из телеграм-ботов попадают в штатную Систему взаимодействия 1С, ответ менеджера уходит обратно клиенту.', accent: '#D4A745',
-        task: 'Компания вела поддержку клиентов через телеграм-ботов, а всю историю переписки нужно было хранить в 1С — в штатной Системе взаимодействия.',
-        points: ['Расширение 1С:УНФ (.cfe) с собственным HTTP-сервисом', 'Двусторонний обмен с n8n по вебхукам, авторизация по токену в обе стороны', 'Описанный формат сообщений (JSON) для каждой стороны', 'Сообщение из бота появляется в Системе взаимодействия 1С, ответ менеджера уходит клиенту в телеграм', 'При сдаче сверены все 90 требований технического задания'],
-        shots: [
-          { src: 'shots/1c-sv-webhook-1.jpg', alt: 'Обсуждения в 1С:УНФ: диалог с клиентом из бота стоит в общем списке рядом с внутренними обсуждениями' },
-          { src: 'shots/1c-sv-webhook-2.jpg', alt: 'Один и тот же диалог: вопрос клиента и ответ менеджера в Системе взаимодействия 1С сверху и в мессенджере у клиента снизу' },
-        ] },
-      { mark: '1С', key: '1c-kpi-kanban', img: 'previews/1c-kpi-kanban.jpg', demo: 'sites/1c-kanban-demo/index.html', demoUrl: '192.168.0.15/kanban · демо', title: 'Экран показателей и канбан для автосервиса', tags: '1С HTTP-сервисы · vanilla JS', desc: 'Два экрана поверх HTTP-сервисов 1С: телевизор с показателями и доска заказ-нарядов с перетаскиванием карточек. Работают в локальной сети, интернет не нужен.', accent: '#C9A24B',
-        task: 'Офису автосервиса нужны были два экрана: телевизор с ключевыми показателями и рабочая доска заказ-нарядов.',
-        points: ['Дашборд для телевизора: 5 виджетов — выручка, план, разрезы по подразделениям', 'Канбан: колонки повторяют этапы воронки, этап меняется перетаскиванием карточки', 'Подсветка просроченных сроков (SLA), фильтры, автообновление раз в 30 секунд', 'HTML/CSS/JS без сборки и внешних библиотек: страница открывается в браузере на любой машине сети', 'Данные приходят напрямую из 1С по HTTP-сервисам'] },
-      { mark: 'РК', key: 'vk-beauty', link: 'https://vk.com/sobeautynsk', preview:
-          '<div style="position:absolute;inset:0;background:#7d9b4d">' +
-          '<img src="previews/vk-resnichki.jpg" alt="Реснички - студия твоего взгляда" loading="lazy" style="position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)">' +
-          '<span style="position:absolute;right:4.5%;top:7%;display:inline-flex;align-items:center;gap:8px;background:#dfdbd2;border-radius:12px;padding:6px 12px;box-shadow:0 4px 14px rgba(0,0,0,.3)">' +
-          '<svg viewBox="0 0 48 48" style="width:22px;height:22px;flex:none"><rect width="48" height="48" rx="13" fill="#07f"/><circle cx="22" cy="26" r="13" fill="#fff"/><circle cx="22" cy="26" r="5.5" fill="#0b0b0b"/><path d="M22 26 L34 14" stroke="#0b0b0b" stroke-width="4.6" stroke-linecap="round"/><path d="M31.5 10.5l7-.7-.7 7" fill="none" stroke="#0b0b0b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></svg>' +
-          '<span style="font-weight:700;font-size:14px;color:#0b0b0b;white-space:nowrap">VK Реклама</span>' +
-          '</span></div>',
-        title: 'VK Реклама · бьюти-студия', tags: 'VK Реклама · ведение · отчёты', desc: 'Рекламный кабинет студии наращивания ресниц: запуски циклами с фиксированным бюджетом, разбор статистики кабинета и сообщества, отчёт после каждого цикла.', accent: '#2787F5',
-        task: 'Студии наращивания ресниц нужны заявки из ВКонтакте. Веду рекламный кабинет циклами: запуск, разбор статистики, решение по следующему шагу.',
-        points: ['Структура кампании и группы объявлений под локальную аудиторию', 'Креативы и тексты объявлений', 'Запуски циклами с фиксированным дневным бюджетом', 'После каждого цикла — разбор статистики кабинета и сообщества', 'Отчёт клиенту: цифры цикла и решение по следующему запуску'] },
-      { mark: 'РК', key: 'direct-altay', img: 'previews/ya-direct.png', title: 'Яндекс.Директ · настройка и ведение', tags: 'Директ · Метрика · ОРД · отчёты', desc: 'Реклама в Директе под ключ: анализ ниши и прогноз бюджета, кампании на поиске и в РСЯ, маркировка через ОРД, ведение по статистике и ежемесячный отчёт с графиками.', accent: '#FC3F1D',
-        task: 'Беру рекламу в Яндекс.Директе под ключ: от анализа ниши и медиаплана до регулярного ведения с отчётами, в которых видно, куда ушёл каждый рубль.',
-        points: ['Анализ ниши и конкурентов, спрос по Вордстату, медиаплан с прогнозом бюджета', 'Семантика, объявления, быстрые ссылки: кампании на поиске и в РСЯ', 'Связка с Яндекс.Метрикой: цели, сегменты, электронная торговля', 'Маркировка объявлений через ОРД: реклама легальна с первого показа', 'Ведение: ставки, минус-слова, чистка площадок, корректировки по накопленной статистике', 'Ежемесячный отчёт: цифры, графики, рекомендации и план на следующий месяц'],
-        shots: [
-          { src: 'shots/direct-altay-1.jpg', alt: 'Титульный лист презентации рекламной кампании для согласования с клиентом' },
-          { src: 'shots/direct-altay-2.jpg', alt: 'Макеты объявлений с фотографией для сетей Яндекса' },
-          { src: 'shots/direct-altay-3.jpg', alt: 'Яндекс.Метрика: просмотры, визиты, посетители, время на сайте, отказы' },
-        ] },
-      { mark: 'РК', key: 'direct-dresses', img: 'previews/katya-dorogina.jpg', demo: 'https://katyadorogina.ru/', demoUrl: 'katyadorogina.ru', live: true, title: 'Аналитика и Директ для интернет-магазина', tags: 'Метрика · Директ · WooCommerce', desc: 'Магазин авторских платьев: аудит сайта и аналитики на 15 страниц, настройка целей, Вебвизора и электронной торговли, месяц ведения Директа.', accent: '#B76E79',
-        task: 'Магазину авторских платьев нужно было понять, где теряются покупатели, и запустить рекламу с понятной отчётностью.',
-        points: ['Входной аудит сайта и аналитики на 15 страниц', 'В аудите нашёлся поп-ап, который закрывали без клика: 3434 посетителя из 3435', 'Яндекс.Метрика: цели, Вебвизор, электронная торговля для WooCommerce', 'Кампании в Директе, включая AI-объявления', 'Месяц ведения, по каждому решению — отчёт клиенту'] },
-      { mark: 'PY', key: 'parser-bets', img: 'previews/parser.png', title: 'Парсеры и сбор данных', tags: 'Python · Excel · Telegram', desc: 'Программы для сбора открытых данных с сайтов: парсинг источников, обработка по правилам под задачу, выгрузка в Excel, уведомления в Telegram. Только в рамках закона РФ.', accent: '#3776AB',
-        task: 'Делаю парсеры под задачу: программа сама обходит источники, собирает открытые данные, применяет правила клиента и отдаёт результат в удобном виде. Работаю в рамках закона РФ.',
-        points: ['Сбор открытых данных с сайтов и из API: каталоги, цены, статистика, объявления', 'Обработка по правилам клиента: фильтры, условия, расчёты', 'Результат в удобном виде: Excel, база данных, уведомления в Telegram', 'Готовое Windows-приложение одним exe-файлом меньше 10 МБ, без установки окружения', 'Работа по расписанию без участия человека', 'Только легальный сбор: открытые данные, без обхода защит и персональных данных'],
-        shots: [{ src: 'shots/parser-bets-1.jpg', alt: 'Пример выгрузки парсера в Excel: цены конкурентов по товарам' }] },
-      { mark: 'N8N', key: 'n8n-orchestrator', img: 'previews/n8n.webp', title: 'ИИ-агент бронирования на n8n', tags: 'n8n · PostgreSQL · AI-агент', desc: 'Два сценария n8n для телеграм-агента бронирования: запрос обычной фразой приходит по вебхуку, в ответ уходят подобранные варианты в готовом для бота виде.', accent: '#EA4B71',
-        task: 'Телеграм-агенту бронирования ресторанов нужен был серверный контур: человек пишет обычной фразой, система возвращает подобранные варианты.',
-        points: ['Два сценария в n8n: оркестратор и поисковый воркер', 'Приём запроса по вебхуку', 'Состояние диалога хранится в PostgreSQL', 'Согласованный JSON между узлами, проверка ответа и повтор при сбое', 'Логирование каждого шага для разбора сбоев'],
-        shots: [{ src: 'shots/n8n-orchestrator-1.jpg', alt: 'Канвас n8n: сценарий оркестратора от вебхука до ответа, с ветками валидации и ошибок' }] },
-      { mark: 'PY', key: 'scanner-odds', img: 'previews/scanner.jpg', title: 'Сканер живых матчей и сигналы в Telegram', tags: 'Python · aiogram · SQLite', desc: 'Сканер в реальном времени: ловит резкие падения коэффициента, снимает статистику матча на нужной минуте, шлёт сигнал в Telegram. Покрыт 603 автотестами.', accent: '#5A9FD4',
-        task: 'Второй проект для того же клиента: следить за живыми матчами и ловить моменты, когда коэффициент резко падает.',
-        points: ['Обход сохранённых в сканере шаблонов и сбор живых матчей', 'Отлов «прогрузов» — резких падений коэффициентов П1/П2', 'Статистика матча на заданной минуте: удары, владение, угловые', 'Условия по каждой лиге задаются в Excel-файле клиента', 'Сигналы в Telegram, помесячные отчёты в Excel', '603 автотеста; сбор данных переведён с браузерной автоматизации на HTTP API'],
-        shots: [{ src: 'shots/scanner-odds-1.jpg', alt: 'Пример отчёта сканера в Excel: найденные прогрузы с падением коэффициента' }] },
-    ];
-    const grid2 = $('vzGrid2');
-    OTHERS.forEach((s) => {
-      const card = document.createElement('div');
-      card.style.cssText = 'position:relative;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.025);overflow:hidden;cursor:pointer;transition:border-color .25s,transform .25s,box-shadow .25s';
-      card.innerHTML =
-        '<div style="position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#0D0D14;border-bottom:1px solid rgba(255,255,255,.08)">' +
-        (s.img
-          ? '<img src="' + s.img + '" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">'
-          : s.preview ||
-            '<div style="position:absolute;inset:12px;border:1px dashed rgba(255,255,255,.13);border-radius:10px"></div>' +
-            '<span style="font-family:JetBrains Mono,monospace;font-size:32px;letter-spacing:.1em;color:rgba(255,255,255,.26)">' + s.mark + '</span>') +
-        '</div>' +
-        '<div style="padding:20px 22px 22px">' +
-        '<div style="display:flex;align-items:center;gap:10px"><span style="width:9px;height:9px;border-radius:3px;background:' + s.accent + ';flex:none"></span><span style="font-weight:600;font-size:15.5px;color:#F2F2F7">' + s.title + '</span></div>' +
-        '<p style="margin:12px 0 16px;font-size:13px;line-height:1.6;color:#B9BDCC">' + s.desc + '</p>' +
-        '<div style="font-family:JetBrains Mono,monospace;font-size:10.5px;letter-spacing:.03em;color:#8E93A8">' + s.tags + '</div>' +
-        '</div>';
-      card.addEventListener('mouseenter', () => { card.style.borderColor = 'var(--acc)'; card.style.transform = 'translateY(-5px)'; card.style.boxShadow = '0 22px 54px rgba(0,0,0,.5)'; });
-      card.addEventListener('mouseleave', () => { card.style.borderColor = 'rgba(255,255,255,.1)'; card.style.transform = 'none'; card.style.boxShadow = 'none'; });
-      attachHint(card, s.key);
-      card.addEventListener('click', () => {
-        // Проекты с интерактивным демо открываются как сайты - живой страницей в модалке;
-        // с link - внешней вкладкой (ВК запрещает встраивание в iframe).
-        if (s.demo) {
-          track('project_open', s.key, 'grid2');
-          openModal(s.demo, s.title, s.demoUrl || 'демо', !!s.live, s.key);
-        } else if (s.link) {
-          track('external_open', s.key, 'grid2');
-          window.open(s.link, '_blank', 'noopener');
-        } else {
-          openDetail(s);
-        }
-      });
-      grid2.appendChild(card);
-    });
-
-    // ---------- окна барабана ----------
-    // Левая колонка — сайты, правая — кейсы 1С и автоматизации: те же данные,
-    // что и в блоке «Работы», ручного списка в разметке нет. Каждый набор
-    // кладём дважды: барабан считает уникальным набором первую половину детей
-    // колонки, а недостающие копии доклонирует сам под высоту окна.
+    // В барабане те же сайты, что в «Работах». Два прохода дают каждой
+    // колонке полный набор карточек и его копию для бесшовной прокрутки.
     const drumCols = document.querySelectorAll('#vzMarqueeGrid .vz-col');
-    if (drumCols.length === 2) {
-      const siteWin = (s) => {
-        const w = document.createElement('div');
-        w.className = 'vz-win';
-        w.setAttribute('data-open-site', s.src);
-        if (s.key) w.setAttribute('data-site-key', s.key);
-        if (s.live) w.setAttribute('data-site-live', '1');
-        w.setAttribute('data-site-title', s.title);
-        w.setAttribute('data-site-url', s.url);
-        return w;
-      };
-      const caseWin = (s) => {
-        const w = document.createElement('div');
-        w.className = 'vz-win';
-        w.setAttribute('data-case', s.key);
-        return w;
-      };
-      [[SITES, siteWin], [OTHERS, caseWin]].forEach((pair, i) => {
-        const col = drumCols[i];
-        for (let n = 0; n < 2; n++) pair[0].forEach((s) => col.appendChild(pair[1](s)));
+    for (let copy = 0; copy < 2; copy++) {
+      SITES.forEach((s, index) => {
+        const win = document.createElement('div');
+        win.className = 'vz-win';
+        win.setAttribute('data-open-site', s.src);
+        if (s.key) win.setAttribute('data-site-key', s.key);
+        if (s.live) win.setAttribute('data-site-live', '1');
+        win.setAttribute('data-site-title', s.title);
+        win.setAttribute('data-site-url', s.url);
+        drumCols[index % drumCols.length].appendChild(win);
+        decorate(win);
       });
     }
-    document.querySelectorAll('.vz-win').forEach(decorate);
-
-    // ---------- модалка проекта без сайта ----------
-    const detail = $('vzDetail');
-    // Снимок целиком поверх карточки: в плитке интерфейс 1С и цифры отчётов
-    // не читаются. Своего запирания скролла не просит — карточка уже заперла.
-    const zoom = $('vzZoom'), zoomImg = zoom.querySelector('img');
-    // Телефон: снимок сначала виден целиком, нажатие открывает исходный размер
-    // и его двигают пальцем. Вписанная в 320px таблица Excel не читается, а
-    // масштаб страницы щипком поверх fixed-слоя ведёт себя по-разному в
-    // браузерах, поэтому масштаб переключаем сами.
-    const zoomPhone = () => window.matchMedia('(max-width:720px),(max-width:1000px) and (max-height:520px)').matches;
-    const openZoom = (src, alt) => {
-      zoom.classList.remove('vz-zoom-full');
-      zoomImg.src = src;
-      zoomImg.alt = alt || '';
-      zoom.style.display = 'flex';
-      zoom.scrollTo(0, 0);
-    };
-    const closeZoom = () => {
-      zoom.style.display = 'none';
-      zoom.classList.remove('vz-zoom-full');
-      zoomImg.removeAttribute('src');
-    };
-    // Точку нажатия держим в кадре: после перехода в исходный размер снимок
-    // шире экрана в несколько раз, и без наводки человек оказывается в его углу.
-    const toggleZoomFull = (e) => {
-      if (zoom.classList.contains('vz-zoom-full')) {
-        zoom.classList.remove('vz-zoom-full');
-        zoom.scrollTo(0, 0);
-        return;
-      }
-      const r = zoomImg.getBoundingClientRect();
-      const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
-      zoom.classList.add('vz-zoom-full');
-      zoom.scrollLeft = zoomImg.offsetWidth * fx - zoom.clientWidth / 2;
-      zoom.scrollTop = zoomImg.offsetHeight * fy - zoom.clientHeight / 2;
-    };
-    zoom.addEventListener('click', (e) => {
-      if (zoomPhone() && e.target === zoomImg) toggleZoomFull(e);
-      else closeZoom();
-    });
-    const openDetail = (s, ctx) => {
-      $('vzDetailTitle').textContent = s.title;
-      $('vzDetailTags').textContent = s.tags;
-      $('vzDetailTask').textContent = s.task;
-      const ul = $('vzDetailList');
-      ul.innerHTML = '';
-      s.points.forEach((p) => {
-        const li = document.createElement('li');
-        li.textContent = p;
-        ul.appendChild(li);
-      });
-      // Скриншоты кейса. Их пока нет не у всех — тогда остаются пунктирные
-      // заглушки, чтобы карточка не обрывалась сразу после списка.
-      const shots = $('vzDetailShots');
-      shots.innerHTML = '';
-      if (s.shots && s.shots.length) {
-        s.shots.forEach((sh, i) => {
-          const b = document.createElement('button');
-          b.type = 'button';
-          // единственный кадр и третий в тройке рисуются во всю ширину карточки
-          b.className = 'vz-pic' + (s.shots.length === 1 || i === 2 ? ' vz-pic-wide' : '');
-          const img = document.createElement('img');
-          img.src = sh.src;
-          img.alt = sh.alt;
-          img.loading = 'lazy';
-          b.appendChild(img);
-          b.addEventListener('click', () => openZoom(sh.src, sh.alt));
-          shots.appendChild(b);
-        });
-      } else {
-        shots.innerHTML = '<div class="vz-shot">место под скриншот</div><div class="vz-shot">место под скриншот</div>';
-      }
-      $('vzDetailBox').style.setProperty('--det-acc', s.accent);
-      $('vzDetailBox').scrollTop = 0;
-      detail.style.display = 'flex';
-      lockScroll(true);
-      track('project_open', s.key, ctx || 'grid2');
-    };
-    const closeDetail = () => {
-      closeZoom();
-      detail.style.display = 'none';
-      lockScroll(false);
-    };
-    $('vzDetailClose').addEventListener('click', closeDetail);
-    $('vzDetailCta').addEventListener('click', closeDetail);
-    detail.addEventListener('click', (e) => { if (e.target === detail) closeDetail(); });
-    // Escape закрывает верхний слой: сначала снимок, потом саму карточку
-    this._escDetail = (e) => {
-      if (e.key !== 'Escape') return;
-      if (zoom.style.display === 'flex') closeZoom();
-      else closeDetail();
-    };
-    window.addEventListener('keydown', this._escDetail);
-
-    // ---------- слайдер блоков «Работ» ----------
-    // Два способа навигации: перетащить сетку мышью/пальцем или кликнуть по
-    // названию блока. Порог захвата 9px отделяет перетаскивание от клика по
-    // карточке; клик, пришедший следом за перетаскиванием, гасится в capture,
-    // чтобы не открыть модалку.
-    const slider = $('vzSlider'), sTrack = $('vzTrack');
-    const wTabs = Array.from(document.querySelectorAll('#vzWorksTabs .vz-wtab'));
-    const wNotes = Array.from(document.querySelectorAll('.vz-wnote'));
-    const sl = this._slider = { idx: 0, drag: null, suppress: false };
-    // Высота контейнера идёт за активной вкладкой: сетки разной длины, и без
-    // этого под короткой оставалась пустота высотой в разницу между ними.
-    const sPanes = Array.from(document.querySelectorAll('.vz-pane'));
-    const paneH = (i) => (sPanes[i] ? sPanes[i].offsetHeight : 0);
-    const syncH = () => { if (sPanes.length) slider.style.height = paneH(sl.idx) + 'px'; };
-    const setTab = (i, src) => {
-      i = Math.max(0, Math.min(wTabs.length - 1, i));
-      if (i !== sl.idx && src) track('works_tab', i === 0 ? 'sites' : 'other', src);
-      sl.idx = i;
-      sTrack.style.transform = 'translateX(' + (-i * 100) + '%)';
-      wTabs.forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
-      wNotes.forEach((n, k) => { n.style.display = k === i ? '' : 'none'; });
-      syncH();
-    };
-    setTab(0);
-    // Пересчёт: карточки переливаются по колонкам при смене ширины, а до
-    // загрузки шрифтов высота текста ещё не та.
-    window.addEventListener('resize', syncH);
-    window.addEventListener('load', syncH);
-    if (window.ResizeObserver) {
-      this._paneRO = new ResizeObserver(syncH);
-      sPanes.forEach((p) => this._paneRO.observe(p));
-    }
-    wTabs.forEach((b, k) => b.addEventListener('click', () => setTab(k, 'tab')));
-    slider.addEventListener('pointerdown', (e) => {
-      if (sl.drag || (e.pointerType === 'mouse' && e.button !== 0)) return;
-      sl.suppress = false;
-      sl.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, captured: false };
-    });
-    slider.addEventListener('pointermove', (e) => {
-      const g = sl.drag;
-      if (!g || e.pointerId !== g.id) return;
-      g.dx = e.clientX - g.x;
-      if (!g.captured) {
-        // вертикальное движение — это скролл страницы, его не забираем
-        if (Math.abs(g.dx) < 9 || Math.abs(g.dx) < Math.abs(e.clientY - g.y)) return;
-        g.captured = true;
-        sTrack.classList.add('vz-drag');
-        slider.classList.add('vz-sliding');
-        // Пока тянут, держим высоту по самой длинной сетке — иначе соседняя
-        // вкладка выезжает обрезанной снизу.
-        slider.style.height = Math.max(paneH(0), paneH(1)) + 'px';
-        try { slider.setPointerCapture(e.pointerId); } catch (_) {}
-      }
-      const w = slider.clientWidth || 1;
-      let off = -sl.idx * w + g.dx;
-      // за краями — резиновое сопротивление
-      const min = -(wTabs.length - 1) * w;
-      if (off > 0) off /= 3;
-      else if (off < min) off = min + (off - min) / 3;
-      sTrack.style.transform = 'translateX(' + off.toFixed(1) + 'px)';
-    });
-    const sRelease = (e) => {
-      const g = sl.drag;
-      if (!g || e.pointerId !== g.id) return;
-      sl.drag = null;
-      if (!g.captured) return;
-      sTrack.classList.remove('vz-drag');
-      slider.classList.remove('vz-sliding');
-      sl.suppress = true;
-      const w = slider.clientWidth || 1;
-      const step = g.dx < -w * 0.16 ? 1 : g.dx > w * 0.16 ? -1 : 0;
-      const next = Math.max(0, Math.min(wTabs.length - 1, sl.idx + step));
-      if (next !== sl.idx) setTab(next, 'swipe');
-      else setTab(sl.idx); // откат недотянутого перетаскивания
-    };
-    slider.addEventListener('pointerup', sRelease);
-    slider.addEventListener('pointercancel', sRelease);
-    slider.addEventListener('click', (e) => {
-      if (!sl.suppress) return;
-      sl.suppress = false;
-      e.stopPropagation();
-      e.preventDefault();
-    }, true);
 
     // ---------- модалка ----------
     const modal = $('vzModal'), frame = $('vzModalFrame');
@@ -1315,22 +807,19 @@ class Component extends DCLogic {
       ru: {
         role: 'FULLSTACK · AI-ИНЖЕНЕРИЯ', slogan: '«Есть время любоваться прекрасным»', navWorks: 'Работы', navAbout: 'Обо мне', navContact: 'Контакты', cta: 'Обсудить проект',
         badge: 'ОТКРЫТ К ЗАКАЗАМ · 2026',
-        h1: 'Сайт, веб-сервис или автоматизация {под вашу задачу}',
+        h1: 'Сайты и веб-сервисы {под вашу задачу}',
         subLead: 'От идеи до запуска за 7–⁠14 дней',
         sub: 'Разбираюсь в задаче, проектирую решение и довожу его до запуска — дизайн, разработка, backend, интеграции и всё необходимое для работы продукта.',
         btnWorks: 'Смотреть работы', btnAbout: 'Кто я такой',
         needsTitle: 'С чем ко мне приходят',
         need1t: 'Нужен новый сайт', need1s: 'Корпоративный сайт, landing или сайт продукта.', need1p: 'от 120 000 ₽',
         need2t: 'Нужно переделать старый', need2s: 'Редизайн, новая архитектура, мобильная версия, конверсия.', need2p: 'от 100 000 ₽',
-        need3t: 'Нужно автоматизировать рутину', need3s: '1С, Excel, CRM, Telegram, парсинг, n8n, интеграции.', need3p: 'от 80 000 ₽',
         need4t: 'Нужен нестандартный сервис', need4s: 'Личный кабинет, калькулятор, внутренний инструмент, MVP, SaaS.', need4p: 'от 200 000 ₽',
         needsFoot: 'Не понимаете, что именно нужно? Опишите задачу — я предложу оптимальный вариант.', needsFootCta: 'Обсудить задачу →',
-        worksTitle: 'Работы', worksHint: 'кликните карточку — сайт откроется внутри витрины',
-        worksNote: 'От финтеха и недвижимости до гастрономии и фэшна — каждый сайт открывается живьём прямо внутри витрины.',
-        worksTab1: 'Веб-сайты', worksTab2: '1С и автоматизация',
+        worksTitle: 'Работы',
         fitTitle: 'Кому я полезен',
-        fit1t: 'Собственникам', fit1s: 'Если нужен новый digital-продукт или автоматизация.',
-        fit2t: 'Отделам продаж', fit2s: 'Если заявки и данные приходится переносить руками.',
+        fit1t: 'Собственникам', fit1s: 'Если нужен сайт или веб-сервис для бизнеса.',
+        fit2t: 'Отделам продаж', fit2s: 'Если нужен сайт для сбора заявок.',
         fit3t: 'Маркетинговым агентствам', fit3s: 'Если нужен внешний разработчик под проекты.',
         fit4t: 'IT-командам', fit4s: 'Если нужно быстро закрыть часть разработки.',
         fitFoot: 'Не нашли себя в списке? Опишите задачу — скажу, чем могу быть полезен.', fitFootCta: 'Обсудить задачу →',
@@ -1338,20 +827,17 @@ class Component extends DCLogic {
         step1t: 'Обсуждаем задачу', step1s: '15–30 минут',
         step2t: 'Получаете план и смету', step2s: 'В течение одного рабочего дня',
         step3t: 'Запускаем', step3s: 'Первые результаты через несколько дней',
-        worksNote2: '1С-расширения, рекламные кампании в Директе и ВК, парсеры и автоматизация процессов. Заказы 2025–2026 годов, у каждой карточки есть подробности — кликните.',
-        detailCta: 'Обсудить похожую задачу →',
-        zoomHint: 'нажмите на снимок, чтобы рассмотреть', zoomBack: 'нажмите ещё раз, чтобы увидеть целиком',
         aboutWho: 'Кто я такой?',
         flipHint: 'на обороте планеты — космический сад',
         aboutEdu: 'По образованию — программист с математическим уклоном (НГТУ — ФПМИ):',
         tl2008: 'первый язык C++, начинал с алгоритмов и работы с памятью',
         tl2019: 'курс по Java/Kotlin',
         tl2022: 'курс по QA',
-        tl2023: 'Python: на нём сейчас все парсеры, боты и автоматизация',
+        tl2023: 'Начал работать с Python',
         tl2024a: 'курс по фронтенду + 1,5 года в финтех-компании: Vue/Nuxt, React/Next, TypeScript, Dart (Flutter)',
         tl2024b: 'первое знакомство с AI-инженерией: Cursor, ChatGPT, prompt-инжиниринг',
         tl2025: 'углубление в AI-технологии, знакомство с Claude Code, создание своего AI-офиса для полного цикла разработки, первые реальные заказы с бюджетом от 200 тыс. рублей',
-        tl2026: '15+ реальных проектов за полгода: от сайтов крупных фирм до 1С-расширений, от частных предпринимателей до крупных госзаказов. С частью работ можно ознакомиться на витрине выше',
+        tl2026: '15+ реальных проектов за полгода: от частных предпринимателей до крупных госзаказов. С частью работ можно ознакомиться на витрине выше',
         aboutP4: 'Берусь за задачи любой сложности, закрываю полный цикл: frontend + backend + deploy. Отдельно люблю нетривиальные кейсы, где готового решения нет.',
         fact1t: 'Индивидуально', fact1s: 'никаких шаблонов — под задачу', fact2t: 'Быстро', fact2s: 'прототип за дни, не недели', fact3t: 'Под ключ', fact3s: 'дизайн → код → деплой → поддержка',
         ctaTitle: 'Расскажите про задачу — верну план и смету за день',
@@ -1370,22 +856,19 @@ class Component extends DCLogic {
       en: {
         role: 'FULLSTACK · AI ENGINEERING', slogan: '“There is time to admire the beautiful”', navWorks: 'Work', navAbout: 'About', navContact: 'Contact', cta: 'Start a project',
         badge: 'OPEN FOR PROJECTS · 2026',
-        h1: 'A website, web service or automation {for your task}',
+        h1: 'Websites and web services {for your task}',
         subLead: 'From idea to launch in 7–⁠14 days',
         sub: 'I dig into the task, design the solution and carry it through to launch — design, development, backend, integrations and everything the product needs to run.',
         btnWorks: 'View work', btnAbout: 'Who I am',
         needsTitle: 'What people come to me with',
         need1t: 'I need a new website', need1s: 'Corporate site, landing page or product site.', need1p: 'from 120 000 ₽',
         need2t: 'I need to rebuild an old one', need2s: 'Redesign, new architecture, mobile version, conversion.', need2p: 'from 100 000 ₽',
-        need3t: 'I need to automate routine work', need3s: '1C, Excel, CRM, Telegram, parsing, n8n, integrations.', need3p: 'from 80 000 ₽',
         need4t: 'I need a custom service', need4s: 'Client portal, calculator, internal tool, MVP, SaaS.', need4p: 'from 200 000 ₽',
         needsFoot: 'Not sure what exactly you need? Describe the task — I will suggest the best option.', needsFootCta: 'Discuss the task →',
-        worksTitle: 'Work', worksHint: 'click a card — the site opens right here',
-        worksNote: 'From fintech and real estate to gastronomy and fashion — every site opens live right inside the gallery.',
-        worksTab1: 'Websites', worksTab2: '1C & automation',
+        worksTitle: 'Work',
         fitTitle: 'Who I help',
-        fit1t: 'Business owners', fit1s: 'When you need a new digital product or automation.',
-        fit2t: 'Sales teams', fit2s: 'When leads and data are moved around by hand.',
+        fit1t: 'Business owners', fit1s: 'When you need a website or web service for your business.',
+        fit2t: 'Sales teams', fit2s: 'When you need a website to capture leads.',
         fit3t: 'Marketing agencies', fit3s: 'When you need an outside developer for client projects.',
         fit4t: 'In-house IT teams', fit4s: 'When part of the development has to be closed fast.',
         fitFoot: 'Do not see your case here? Describe the task — I will tell you how I can help.', fitFootCta: 'Discuss the task →',
@@ -1393,20 +876,17 @@ class Component extends DCLogic {
         step1t: 'We discuss the task', step1s: '15–30 minutes',
         step2t: 'You get a plan and an estimate', step2s: 'Within one business day',
         step3t: 'We start', step3s: 'First results within a few days',
-        worksNote2: '1C extensions, ad campaigns in Yandex Direct and VK Ads, parsers and process automation. Client work from 2025–2026 — click a card for details.',
-        detailCta: 'Discuss a similar task →',
-        zoomHint: 'tap the image to zoom in', zoomBack: 'tap again to fit the screen',
         aboutWho: 'Who am I?',
         flipHint: 'the far side of the planet hides a cosmic garden',
         aboutEdu: 'By education — a programmer with a mathematical focus (NSTU — Applied Mathematics and Informatics):',
         tl2008: 'first language C++, starting with algorithms and memory management',
         tl2019: 'Java/Kotlin course',
         tl2022: 'QA course',
-        tl2023: 'Python: it now powers all my parsers, bots and automation',
+        tl2023: 'Started working with Python',
         tl2024a: 'frontend course + 1.5 years at a fintech company: Vue/Nuxt, React/Next, TypeScript, Dart (Flutter)',
         tl2024b: 'first steps in AI engineering: Cursor, ChatGPT, prompt engineering',
         tl2025: 'deep dive into AI: Claude Code, my own AI office covering the full development cycle, first real orders with budgets from 200,000 ₽',
-        tl2026: '15+ real projects in half a year: from corporate websites to 1C extensions, from individual entrepreneurs to major government orders — some of them are in the gallery above',
+        tl2026: '15+ real projects in half a year: from individual entrepreneurs to major government orders — some of them are in the gallery above',
         aboutP4: 'I take on tasks of any complexity and cover the full cycle: frontend + backend + deploy. I especially enjoy non-trivial cases with no off-the-shelf solution.',
         fact1t: 'Custom', fact1s: 'no templates — built for the task', fact2t: 'Fast', fact2s: 'prototype in days, not weeks', fact3t: 'Turn-key', fact3s: 'design → code → deploy → support',
         ctaTitle: 'Tell me about your task — plan and estimate within a day',
@@ -1629,6 +1109,7 @@ class Component extends DCLogic {
     this._applyAccent();
     this._initStars();
     this._initDrum();
+    this._initHowComet();
   }
 
   // ================= БАРАБАН САЙТОВ =================
@@ -1928,7 +1409,9 @@ class Component extends DCLogic {
       if (document.hidden || (d && d.modal)) return;
       const rm = this._rmq.matches;
       const busy = frame > 26 || (d && Math.abs(d.v) > d.base * 2.2);
-      if ((this.props.twinkle ?? true) && !rm && !busy && t - this._lastT > 110) {
+      // Пока видна комета, сохраняем текущий рисунок звёзд. Перерисовка
+      // фона за стеклом карточек конкурирует с кометой за тот же кадр.
+      if ((this.props.twinkle ?? true) && !this._howCometActive && !rm && !busy && t - this._lastT > 110) {
         this._lastT = t;
         this._paintMain(t / 1000, window.scrollY - 24, window.scrollY + window.innerHeight + 24);
       }
@@ -2237,6 +1720,148 @@ class Component extends DCLogic {
     ctx.restore();
   }
 
+  _initHowComet() {
+    const cv = document.getElementById('vzHowComet');
+    const track = document.getElementById('vzHowTrack');
+    const ctx = cv?.getContext('2d');
+    if (!track || !ctx) return;
+
+    const period = 13000;
+    const pad = 14;
+    const quarter = Math.PI / 2;
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let width, height, radius, perimeter = 0, parts = [];
+    let raf = null, inView = false, previousTime = null, elapsed = 0;
+
+    const measure = () => {
+      const box = track.getBoundingClientRect();
+      width = box.width;
+      height = box.height;
+      radius = Math.min(parseFloat(getComputedStyle(track).borderTopLeftRadius), width / 2, height / 2);
+      const horizontal = width - 2 * radius;
+      const vertical = height - 2 * radius;
+      const corner = quarter * radius;
+      parts = [
+        { x: radius, y: 0, dx: 1, dy: 0, length: horizontal },
+        { x: width - radius, y: radius, angle: -quarter, length: corner },
+        { x: width, y: radius, dx: 0, dy: 1, length: vertical },
+        { x: width - radius, y: height - radius, angle: 0, length: corner },
+        { x: width - radius, y: height, dx: -1, dy: 0, length: horizontal },
+        { x: radius, y: height - radius, angle: quarter, length: corner },
+        { x: 0, y: height - radius, dx: 0, dy: -1, length: vertical },
+        { x: radius, y: radius, angle: Math.PI, length: corner },
+      ];
+      perimeter = 0;
+      for (const part of parts) {
+        part.start = perimeter;
+        perimeter += part.length;
+      }
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round((width + 2 * pad) * dpr);
+      cv.height = Math.round((height + 2 * pad) * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, pad * dpr, pad * dpr);
+      ctx.lineWidth = 2.5;
+    };
+
+    const point = (part, distance) => {
+      if (part.angle === undefined) {
+        return [part.x + part.dx * distance, part.y + part.dy * distance];
+      }
+      const angle = part.angle + distance / radius;
+      return [part.x + radius * Math.cos(angle), part.y + radius * Math.sin(angle)];
+    };
+
+    const frame = (time) => {
+      raf = requestAnimationFrame(frame);
+      if (!perimeter) return;
+      if (previousTime !== null) elapsed = (elapsed + time - previousTime) % period;
+      previousTime = time;
+      const head = elapsed / period * perimeter;
+      const tail = head - perimeter * 0.19;
+      const color = (alpha) => 'rgba(' + this._accentRgb + ',' + alpha + ')';
+
+      ctx.clearRect(-pad, -pad, width + 2 * pad, height + 2 * pad);
+      for (const offset of tail < 0 ? [-perimeter, 0] : [0]) {
+        for (const part of parts) {
+          const start = part.start + offset;
+          const from = Math.max(tail - start, 0);
+          const to = Math.min(head - start, part.length);
+          if (from >= to) continue;
+
+          ctx.beginPath();
+          let gradient, span = 1;
+          if (part.angle === undefined) {
+            const a = point(part, from), b = point(part, to);
+            gradient = ctx.createLinearGradient(...a, ...b);
+            ctx.moveTo(...a);
+            ctx.lineTo(...b);
+          } else {
+            const a = part.angle + from / radius, b = part.angle + to / radius;
+            gradient = ctx.createConicGradient(a, part.x, part.y);
+            span = (b - a) / (2 * Math.PI);
+            ctx.arc(part.x, part.y, radius, a, b);
+          }
+
+          // Прозрачность зависит от расстояния по контуру, поэтому на стыках
+          // прямых и дуг градиенты продолжают друг друга.
+          for (let i = 0; i <= 4; i++) {
+            const t = i / 4;
+            const progress = (start + from + (to - from) * t - tail) / (head - tail);
+            gradient.addColorStop(span * t, color(0.9 * progress * progress));
+          }
+          ctx.strokeStyle = gradient;
+          ctx.stroke();
+        }
+      }
+
+      const part = parts.find(p => head < p.start + p.length);
+      const [x, y] = point(part, head - part.start);
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, 13);
+      glow.addColorStop(0, color(0.7));
+      glow.addColorStop(0.4, color(0.24));
+      glow.addColorStop(1, color(0));
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(x, y, 13, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,205,198,.95)';
+      ctx.beginPath();
+      ctx.arc(x, y, 1.8, 0, 2 * Math.PI);
+      ctx.fill();
+    };
+
+    const sync = () => {
+      this._howCometActive = inView && !document.hidden && !motion.matches;
+      if (this._howCometActive) {
+        if (raf === null) raf = requestAnimationFrame(frame);
+      } else {
+        cancelAnimationFrame(raf);
+        raf = null;
+        previousTime = null;
+        if (motion.matches) ctx.clearRect(-pad, -pad, width + 2 * pad, height + 2 * pad);
+      }
+    };
+
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(track);
+    const visibility = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      sync();
+    });
+    visibility.observe(track);
+    document.addEventListener('visibilitychange', sync);
+    motion.addEventListener('change', sync);
+    this._stopHowComet = () => {
+      this._howCometActive = false;
+      cancelAnimationFrame(raf);
+      resize.disconnect();
+      visibility.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      motion.removeEventListener('change', sync);
+    };
+  }
+
   componentDidUpdate() {
     this._applyAccent();
     const p = this._starParams();
@@ -2262,21 +1887,20 @@ class Component extends DCLogic {
     const lum = 0.2126 * Math.pow(r / 255, 2.2) + 0.7152 * Math.pow(g / 255, 2.2) + 0.0722 * Math.pow(b / 255, 2.2);
     root.style.setProperty('--acc', hex);
     root.style.setProperty('--acc-deep', deep);
-    root.style.setProperty('--acc-rgb', r + ',' + g + ',' + b);
+    this._accentRgb = r + ',' + g + ',' + b;
+    root.style.setProperty('--acc-rgb', this._accentRgb);
     root.style.setProperty('--acc-ink', lum > 0.18 ? '#15100A' : '#fff');
   }
   componentWillUnmount() {
+    if (this._stopHowComet) this._stopHowComet();
     window.removeEventListener('keydown', this._esc);
-    window.removeEventListener('keydown', this._escDetail);
     if (this._raf) cancelAnimationFrame(this._raf);
     if (this._ro) this._ro.disconnect();
-    if (this._paneRO) this._paneRO.disconnect();
     if (this._drumRaf) cancelAnimationFrame(this._drumRaf);
     if (this._drumRO) this._drumRO.disconnect();
     if (this._drumIO) this._drumIO.disconnect();
     if (this._drumVis) document.removeEventListener('visibilitychange', this._drumVis);
     clearTimeout(this._rt);
-    if (this._gridTimers) this._gridTimers.forEach(clearTimeout);
   }
   renderVals() { return {}; }
 }
@@ -2340,104 +1964,6 @@ class Component extends DCLogic {
   });
 })();
 
-/* ============ КОМЕТА ПО ДОРОЖКЕ «КАК ПРОХОДИТ РАБОТА» ============
-   След рисуем короткими отрезками вдоль контура: у каждого своя прозрачность
-   и толщина, поэтому хвост гаснет плавно и не рассыпается на поворотах.
-   Одним градиентом так не выйдет - в канвасе он линейный, а путь заворачивает
-   четыре раза.
-   Узлы ищем на каждом кадре: DC-рантайм пересобирает DOM после загрузки, и
-   канвас, найденный один раз при старте, остался бы отсоединённым - рисовали
-   бы в никуда. Кадр вне экрана и на скрытой вкладке уходит в пустую проверку
-   прямоугольника, ничего не считая. */
-(function () {
-  const PAD = 14;        // запас канваса под ореол ядра
-  const RAD = 26;        // скругление дорожки, повторяет border-radius
-  const PERIOD = 13000;  // полный круг по контуру
-  const TAIL = 0.19;     // длина хвоста в долях периметра
-  const STEP = 4;        // шаг отрезка следа, px
-
-  const rmq = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let cv = null, ctx = null, W = 0, H = 0, r = 0, len = 0, parts = [], acc = '183,82,74';
-
-  const build = (node, box) => {
-    cv = node;
-    ctx = node.getContext('2d');
-    W = Math.round(box.width); H = Math.round(box.height);
-    r = Math.min(RAD, W / 2, H / 2);
-    const hx = W - 2 * r, vy = H - 2 * r, q = Math.PI / 2 * r;
-    parts = [
-      { l: hx, x1: r, y1: 0, x2: W - r, y2: 0 },
-      { l: q, cx: W - r, cy: r, a0: -Math.PI / 2 },
-      { l: vy, x1: W, y1: r, x2: W, y2: H - r },
-      { l: q, cx: W - r, cy: H - r, a0: 0 },
-      { l: hx, x1: W - r, y1: H, x2: r, y2: H },
-      { l: q, cx: r, cy: H - r, a0: Math.PI / 2 },
-      { l: vy, x1: 0, y1: H - r, x2: 0, y2: r },
-      { l: q, cx: r, cy: r, a0: Math.PI },
-    ];
-    len = parts.reduce((s, p) => s + p.l, 0);
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    cv.width = Math.round((W + PAD * 2) * dpr);
-    cv.height = Math.round((H + PAD * 2) * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const v = getComputedStyle(document.documentElement).getPropertyValue('--acc-rgb').trim();
-    if (v) acc = v;
-  };
-
-  // точка на контуре по пройденной длине
-  const at = (d) => {
-    d = ((d % len) + len) % len;
-    for (let i = 0; i < parts.length; i++) {
-      const p = parts[i];
-      if (d > p.l) { d -= p.l; continue; }
-      const k = p.l ? d / p.l : 0;
-      if (p.x1 !== undefined) return [p.x1 + (p.x2 - p.x1) * k, p.y1 + (p.y2 - p.y1) * k];
-      const a = p.a0 + (Math.PI / 2) * k;
-      return [p.cx + Math.cos(a) * r, p.cy + Math.sin(a) * r];
-    }
-    return [0, 0];
-  };
-
-  const frame = (t) => {
-    requestAnimationFrame(frame);
-    if (document.hidden || rmq.matches) return;
-    const track = document.getElementById('vzHowTrack');
-    const node = document.getElementById('vzHowComet');
-    if (!track || !node || !node.getContext) return;
-    const box = track.getBoundingClientRect();
-    if (!box.width || box.bottom < -120 || box.top > window.innerHeight + 120) return;
-    if (node !== cv || Math.round(box.width) !== W || Math.round(box.height) !== H) build(node, box);
-
-    ctx.clearRect(0, 0, W + PAD * 2, H + PAD * 2);
-    const head = (t % PERIOD) / PERIOD * len;
-    const tail = len * TAIL;
-    ctx.lineCap = 'round';
-    for (let d = 0; d < tail; d += STEP) {
-      const k = d / tail;
-      const a = Math.pow(1 - k, 2.2) * 0.9;
-      if (a < 0.012) break;
-      const p1 = at(head - d), p2 = at(head - d - STEP);
-      ctx.strokeStyle = 'rgba(' + acc + ',' + a.toFixed(3) + ')';
-      ctx.lineWidth = 0.85 + 1.75 * (1 - k);
-      ctx.beginPath();
-      ctx.moveTo(p1[0] + PAD, p1[1] + PAD);
-      ctx.lineTo(p2[0] + PAD, p2[1] + PAD);
-      ctx.stroke();
-    }
-    // ядро с ореолом - тот же рисунок, что у метеоров на фоне
-    const h = at(head), hx = h[0] + PAD, hy = h[1] + PAD;
-    const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 13);
-    g.addColorStop(0, 'rgba(' + acc + ',.7)');
-    g.addColorStop(0.4, 'rgba(' + acc + ',.24)');
-    g.addColorStop(1, 'rgba(' + acc + ',0)');
-    ctx.fillStyle = g;
-    ctx.beginPath(); ctx.arc(hx, hy, 13, 0, 6.283); ctx.fill();
-    ctx.fillStyle = 'rgba(255,205,198,.95)';
-    ctx.beginPath(); ctx.arc(hx, hy, 1.8, 0, 6.283); ctx.fill();
-  };
-
-  requestAnimationFrame(frame);
-})();
 </script>
 </body>
 </html>
